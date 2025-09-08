@@ -63,6 +63,7 @@ class AbrigoAnimais {
   }
 
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, animaisOrdem) {
+    // Normaliza todas as entradas
     const normToys = (s) =>
       s
         .split(",")
@@ -117,7 +118,7 @@ class AbrigoAnimais {
     let a = 0,
       b = 0;
 
-    //
+    //Começa o sistema de adoção na qual ele avalia se o animal pode ou nao ser adotado pelas 2 pessoas aplicando todas as regras ditas.
     for (const nomeAnimal of listaAnimais) {
       const animal = this.animais[nomeAnimal];
       const atende1 = this.atendeBrinquedos(
@@ -136,6 +137,7 @@ class AbrigoAnimais {
       );
 
       let atribuido = null;
+      // Com os testes feitos, avalia se ele vai ou fica
       if (atende1 && !atende2 && a < 3) {
         // Pessoa 1 atende e Pessoa 2 nao
         a++;
@@ -169,13 +171,4 @@ class AbrigoAnimais {
   }
 }
 
-// --- Teste ---
-const abrigo = new AbrigoAnimais();
-
-console.log(
-  abrigo.encontraPessoas(
-    "rato,bola", 
-    "Rato,novelo", 
-    "rex,fofo"
-  )
-);
+export { AbrigoAnimais as AbrigoAnimais };
