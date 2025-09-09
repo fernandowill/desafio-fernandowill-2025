@@ -1,4 +1,5 @@
 class AbrigoAnimais {
+  // Inicializa os animais e seus dados
   constructor() {
     this.animais = {
       Rex: { tipo: "cão", brinquedos: ["RATO", "BOLA"] },
@@ -18,9 +19,10 @@ class AbrigoAnimais {
       "NOVELO",
       "SKATE",
     ];
-    this.maxAnimaisPorPessoa = 3; // Regra 5
+    this.maxAnimaisPorPessoa = 3;
   }
 
+  // Real verificador se a pessoa pode ou nao ficar com o animal
   atendeBrinquedos(
     brinquedosPessoa,
     brinquedosAnimal,
@@ -37,10 +39,10 @@ class AbrigoAnimais {
       return brinquedosAnimal.every((b) => brinquedosPessoa.includes(b));
     }
 
+    // Verifica se há algum animal adotado com o brinquedo do gato
     if (tipoAnimal === "gato") {
       for (const adotado of adotados) {
         const brinquedosAdotado = this.animais[adotado].brinquedos;
-        // ❌ se qualquer brinquedo já foi usado por outro animal adotado
         if (brinquedosAnimal.some((b) => brinquedosAdotado.includes(b))) {
           return false;
         }
@@ -62,6 +64,7 @@ class AbrigoAnimais {
     return i === brinquedosAnimal.length;
   }
 
+  // Função principal
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, animaisOrdem) {
     // Normaliza todas as entradas
     const normToys = (s) =>
@@ -160,8 +163,10 @@ class AbrigoAnimais {
         adotados.push(nomeAnimal);
       } else atribuido = "abrigo"; // ninguem ou ambos atendem
 
+      // Adiciona a lista
       resultado.lista.push(`${nomeAnimal} - ${atribuido}`);
     }
+    // Printa em ordem alfabetica
     resultado.lista.sort();
     if (resultado.lista.length > 0) {
       return { lista: resultado.lista };
